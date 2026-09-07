@@ -7,7 +7,7 @@ Event-level analysis of the EURO 2024 final, built on StatsBomb open data in Pyt
 
 Spain beat England 2–1 in Berlin having spent most of the match attacking through wide areas. Rather than describing what happened, this analysis asks three things:
 
-1. Who actually progressed the ball into the final third — and did they pass it there or carry it?
+1. Who actually progressed the ball into the final third, and did they pass it there or carry it?
 2. Which players held the passing network together, as opposed to simply touching the ball most?
 3. Across the tournament, who generated the best shots rather than the most?
 
@@ -15,13 +15,13 @@ Spain beat England 2–1 in Berlin having spent most of the match attacking thro
 
 - **Source:** [StatsBomb Open Data](https://github.com/statsbomb/open-data), free for public use under StatsBomb's open data licence.
 - **Scope:** the final in detail, plus all EURO 2024 events for the tournament-wide sections.
-- **Access:** loaded directly in Python via `statsbombpy` — no local data download needed.
+- **Access:** loaded directly in Python via `statsbombpy`, no local data download needed.
 
 ## Method
 
 - **Final-third progression** counts any completed pass or any carry that starts outside the final third and ends inside it (`x > 90` on StatsBomb's 120×80 pitch). Passes and carries are counted separately, then combined — restricting progression to passes alone would badly understate ball-carriers, which turns out to matter here.
 - **Touch maps** bin every on-ball event for a player into a 6×4 grid and normalise, so the two wingers can be compared on the same colour scale.
-- **Pass networks** are built as a directed graph of completed passes between teammates, weighted by volume. Degree centrality measures involvement in circulation; betweenness measures how often a player sits on the shortest path between others — the connector role.
+- **Pass networks** are built as a directed graph of completed passes between teammates, weighted by volume. Degree centrality measures involvement in circulation; betweenness measures how often a player sits on the shortest path between others **the connector role**.
 - **Shot quality** uses StatsBomb xG with penalties excluded throughout.
 
 ---
@@ -32,7 +32,7 @@ Spain beat England 2–1 in Berlin having spent most of the match attacking thro
 Williams recorded 37 progressions (12 passes, 25 carries), well clear of Carvajal and Yamal on 23 each. His 25 carries are nearly double the next-highest figure, Yamal's 14. Spain's main route forward wasn't a passing combination; it was one player carrying the ball into the final third 25 times from the left.
 
 **The two flanks progressed the ball in different ways.**
-Yamal split his 23 progressions fairly evenly (9 passes, 14 carries), while Carvajal's 23 leaned toward passing (13 passes, 10 carries) — the highest final-third pass count of any Spain player. The right side built through combination between full-back and winger; the left side was Williams carrying. Two near-identical totals produced by two different mechanisms, which a combined progression count on its own would hide.
+Yamal split his 23 progressions fairly evenly (9 passes, 14 carries), while Carvajal's 23 leaned toward passing (13 passes, 10 carries) : the highest final-third pass count of any Spain player. The right side built through combination between full-back and winger; the left side was Williams carrying. Two near-identical totals produced by two different mechanisms, which a combined progression count on its own would hide.
 
 **The player who held Spain's passing structure together came on at half-time.**
 Zubimendi recorded the highest betweenness centrality in Spain's network (0.27) despite playing only the second half after replacing Rodri. Olmo was second on 0.21 and also had the highest degree centrality (1.62), making him both heavily involved and structurally important. Carvajal shows the opposite profile: high degree centrality (1.46) but near-zero betweenness (0.03) — constantly on the ball, rarely the link between others. Involvement and structural importance are not the same thing.
